@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Light theme */
+  --bg: 248 249 251;
+  --surface: 255 255 255;
+  --raised: 244 246 249;
+  --line: 226 230 236;
+  --ink: 18 22 30;
+  --muted: 90 99 112;
+  --faint: 143 152 166;
+  --accent: 13 148 106;
+  --accent-ink: 255 255 255;
+  --warn: 202 138 4;
+  --danger: 220 76 76;
+}
+
+.dark {
+  /* Dark theme (default) */
+  --bg: 11 14 20;
+  --surface: 18 22 31;
+  --raised: 25 30 41;
+  --line: 36 42 56;
+  --ink: 232 236 242;
+  --muted: 154 163 178;
+  --faint: 104 113 129;
+  --accent: 25 182 127;
+  --accent-ink: 6 24 17;
+  --warn: 226 176 60;
+  --danger: 235 105 105;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-bg text-ink font-body antialiased;
+}
+
+::selection {
+  background: rgb(var(--accent) / 0.3);
+}
+
+.card {
+  @apply rounded-xl border border-line bg-surface shadow-card;
+}
+
+.label-eyebrow {
+  @apply text-[11px] font-semibold uppercase tracking-[0.14em] text-faint;
+}
+
+.focus-ring {
+  @apply outline-none focus-visible:ring-2 focus-visible:ring-accent/60 focus-visible:ring-offset-2 focus-visible:ring-offset-bg;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
